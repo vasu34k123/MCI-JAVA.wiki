@@ -43,3 +43,32 @@ in version 3.0 you have to use configFile like :
 
 -------------------------------------------------------------------------------------------
 2)
+SVN to GIT migration
+
+for a simple migration with all the history, here are the few simple steps:
+
+Initialize the local repo:
+
+mkdir project
+cd project
+git svn init http://svn.url
+Mark how far back you want to start importing revisions:
+
+git svn fetch -r42
+(or just "git svn fetch" for all revs)
+
+Actually fetch everything since then:
+
+git svn rebase
+You can check the result of the import with Gitk. I'm not sure if this works on Windows, it works on OSX and Linux:
+
+gitk
+When you've got your SVN repo cloned locally, you may want to push it to a centralized Git repo for easier collaboration.
+
+First create your empty remote repo (maybe on GitHub?):
+
+git remote add origin git@github.com:user/project-name.git
+Then, optionally sync your main branch so the pull operation will automatically merge the remote master with your local master, when both contain new stuff:
+
+git config branch.master.remote origin
+git config branch.master.merge refs/heads/master
