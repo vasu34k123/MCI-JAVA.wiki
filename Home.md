@@ -1,4 +1,5 @@
 Welcome to the MCI-JAVA wiki!
+Maven
 ----------------------------
 1)Steps to use properties file in maven?
 properties-maven-plugin. It allows you to read properties from a file to then use them in your pom.
