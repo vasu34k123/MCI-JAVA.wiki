@@ -62,3 +62,31 @@ Display all profiles (from settings.xml and POMs hierarchy): mvn help:active-pro
 Display plugin goals (for m-compiler-p in the example below): mvn compiler:help
 
 Display plugin’s goal description (for goal compile in m-compiler-p in the example below): mvn compiler:help -Dgoal=compile -Ddetail
+
+---------------------------------------------------------------------------------------------
+
+Run “Execute” Java Main Class Using Maven Command:
+
+<build>
+    <plugins>
+        <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>2.0.2</version>
+        <configuration>
+                <source>1.6</source>
+                <target>1.6</target>
+        </configuration>
+     </plugin>
+        <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <configuration>
+             <mainClass>com.hmkcode.App</mainClass>
+        </configuration>
+        </plugin>
+    </plugins>
+   </build>
+ 
+</project>
+
+mvn exec:java to run the program
