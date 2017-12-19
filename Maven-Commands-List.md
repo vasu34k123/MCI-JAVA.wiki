@@ -90,3 +90,9 @@ Run “Execute” Java Main Class Using Maven Command:
 </project>
 
 mvn exec:java to run the program
+---------------------
+mvn archetype:generate 
+-DgroupId = com.companyname.automobile 
+-DartifactId = trucks
+-DarchetypeArtifactId = maven-archetype-webapp 
+-DinteractiveMode = false
