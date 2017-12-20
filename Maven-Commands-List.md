@@ -96,3 +96,8 @@ mvn archetype:generate
 -DartifactId = trucks
 -DarchetypeArtifactId = maven-archetype-webapp 
 -DinteractiveMode = false
+
+------------------------------
+Include Library Manually into MAVEN.
+mvn install:install-file -Dfile=c:\kaptcha-{version}.jar -DgroupId=com.google.code
+-DartifactId=kaptcha -Dversion={version} -Dpackaging=jar
